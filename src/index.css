@@ -1,0 +1,50 @@
+@font-face {
+  font-family: 'Inter Variable';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 100 900;
+  src: url('../node_modules/@fontsource-variable/inter/files/inter-latin-wght-normal.woff2') format('woff2-variations');
+}
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+  }
+  body {
+    @apply bg-ivory font-sans text-ink antialiased;
+    font-size: 1.0625rem;
+    line-height: 1.7;
+  }
+  section[id] {
+    scroll-margin-top: 4.5rem;
+  }
+  ::selection {
+    background: #C9A0A0;
+    color: #2E2A28;
+  }
+  :focus-visible {
+    outline: 2px solid #6B1F2E;
+    outline-offset: 4px;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+  }
+}
+
+@layer components {
+  .page-width {
+    @apply mx-auto w-full max-w-[88rem] px-5 md:px-10;
+  }
+  /* Small uppercase label: used for the rail and metadata only */
+  .label {
+    @apply text-[0.75rem] font-medium uppercase tracking-[0.14em] text-taupe;
+    line-height: 1.4;
+  }
+}
