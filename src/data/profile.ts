@@ -21,7 +21,7 @@ export const profile = {
     { label: 'Based', value: 'Addis Ababa, Ethiopia' },
     { label: 'Currently', value: 'Final-year (5th year) Software Engineering student' },
     { label: 'Studying', value: 'BITS College' },
-    { label: 'Trained', value: '10 Academy, AI Mastery' },
+    { label: 'Trained', value: 'Kifiya AI Mastery, 10 Academy (with distinction)' },
   ],
   stats: [
     { value: 4700, suffix: '+', label: 'Text chunks indexed in a vector store' },
@@ -218,6 +218,18 @@ export const path = [
     tags: ['.NET'],
   },
   {
+    period: 'Aug 2026',
+    type: 'Training',
+    title: 'Kifiya AI Mastery Training Program',
+    org: '10 Academy & Kifiya Financial Technology · SAFEE KAIM women-only cohort',
+    points: [
+      'Completed with distinction: a 3-month intensive of 12 weeks of project-based training.',
+      "Covered machine learning engineering, data engineering and financial analysis for Ethiopia's fintech sector.",
+      'Practised pipeline stress-testing, exploratory modelling and defending architecture before engineering juries.',
+    ],
+    tags: ['With distinction', 'ML engineering', 'Data engineering', 'Fintech'],
+  },
+  {
     period: 'Jul 2026',
     type: 'Research',
     title: 'Systematic Literature Review: LLM Alignment Risks',
@@ -227,17 +239,6 @@ export const path = [
       'Evaluated leading methods for ethical, safe and robust AI in user-facing applications.',
     ],
     tags: ['AI safety', 'Alignment'],
-  },
-  {
-    period: 'Jul 2026',
-    type: 'Training',
-    title: 'AI Mastery Intensive Graduate',
-    org: '10 Academy',
-    points: [
-      'Intensive accelerator focused on production-grade deployment, automated data pipelines and the machine learning life cycle.',
-      'Practised pipeline stress-testing, exploratory modelling and defending architecture before engineering juries.',
-    ],
-    tags: ['MLOps', 'Data pipelines'],
   },
   {
     period: 'Jun 2025',
