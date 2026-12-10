@@ -59,8 +59,8 @@ export const navItems = [
 export const focusAreas = [
   {
     title: 'Backend & APIs',
-    text: 'Modular REST APIs in Node.js/TypeScript, FastAPI and ASP.NET Core, with JWT authentication, hashed passwords and validated input at every boundary.',
-    tags: ['Node.js', 'TypeScript', 'FastAPI', 'ASP.NET Core', 'Zod'],
+    text: 'Modular REST APIs in Node.js/TypeScript and FastAPI, with JWT authentication, hashed passwords and validated input at every boundary.',
+    tags: ['Node.js', 'TypeScript', 'FastAPI', 'JWT', 'Zod'],
   },
   {
     title: 'Data engineering',
@@ -214,11 +214,8 @@ export const path = [
     type: 'Work',
     title: 'Software Engineering Intern',
     org: 'Custor Computing PLC & Civil Service Commission',
-    points: [
-      'Built full-stack enterprise applications with ASP.NET Core and Angular to modernize digital service delivery.',
-      'Mapped strict enterprise framework requirements into scalable backend logic and responsive interfaces.',
-    ],
-    tags: ['ASP.NET Core', 'Angular'],
+    points: ['Learned the fundamentals of .NET.', 'Worked on a world cities mapping project.'],
+    tags: ['.NET'],
   },
   {
     period: 'Jul 2026',
@@ -269,7 +266,7 @@ export const stack = [
   {
     group: 'Frameworks',
     note: 'Server, web and mobile.',
-    items: ['Node.js', 'FastAPI', 'Express.js', 'NestJS', 'ASP.NET Core', 'Angular', 'React', 'Astro', 'Flutter'],
+    items: ['Node.js', 'FastAPI', 'Express.js', 'NestJS', '.NET', 'Angular', 'React', 'Astro', 'Flutter'],
   },
   {
     group: 'AI, NLP & Data',
