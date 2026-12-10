@@ -54,7 +54,7 @@ export default function Hero() {
             )}
             <p className="eyebrow flex flex-wrap items-center gap-x-3 gap-y-1">
               <span>{profile.role}</span>
-              <span aria-hidden className="text-rose">·</span>
+              <span aria-hidden className="hidden text-rose sm:inline">·</span>
               <span>{profile.location}</span>
             </p>
           </div>
