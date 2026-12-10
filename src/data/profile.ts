@@ -19,8 +19,8 @@ export const profile = {
   ],
   facts: [
     { label: 'Based', value: 'Addis Ababa, Ethiopia' },
-    { label: 'Currently', value: 'Software Engineering Intern, Custor Computing' },
-    { label: 'Studying', value: 'Software Engineering, BITS College' },
+    { label: 'Currently', value: 'Final-year (5th year) Software Engineering student' },
+    { label: 'Studying', value: 'BITS College' },
     { label: 'Trained', value: '10 Academy, AI Mastery' },
   ],
   stats: [
@@ -210,13 +210,13 @@ export const projects: Project[] = [
 /** The "Path" timeline, newest first. */
 export const path = [
   {
-    period: 'Aug 2026 — Now',
+    period: 'Jul — Sep 2026',
     type: 'Work',
     title: 'Software Engineering Intern',
     org: 'Custor Computing PLC & Civil Service Commission',
     points: [
-      'Engineering full-stack enterprise applications with ASP.NET Core and Angular to modernize digital service delivery.',
-      'Mapping strict enterprise framework requirements into scalable backend logic and responsive interfaces.',
+      'Built full-stack enterprise applications with ASP.NET Core and Angular to modernize digital service delivery.',
+      'Mapped strict enterprise framework requirements into scalable backend logic and responsive interfaces.',
     ],
     tags: ['ASP.NET Core', 'Angular'],
   },
@@ -243,7 +243,7 @@ export const path = [
     tags: ['MLOps', 'Data pipelines'],
   },
   {
-    period: 'Jun 2026',
+    period: 'Jun 2025',
     type: 'Work',
     title: 'Flutter Developer Intern',
     org: 'Brana Software Solution',
@@ -254,12 +254,12 @@ export const path = [
     tags: ['Flutter', 'Dart'],
   },
   {
-    period: '2023 — Now',
+    period: '2022 — Now',
     type: 'Education',
     title: 'Software Engineering',
     org: 'BITS College',
-    points: ['Undergraduate studies in software engineering.'],
-    tags: ['Degree'],
+    points: ['Final-year (5th year) undergraduate in software engineering.'],
+    tags: ['Degree', 'Final year'],
   },
 ]
 
