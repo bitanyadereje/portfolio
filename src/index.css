@@ -10,26 +10,64 @@
 @tailwind components;
 @tailwind utilities;
 
+/* ─── Design tokens: "Rosewater & Wine" ───────────────────────────────────
+   Colors are space-separated RGB so Tailwind can add opacity (bg-accent/10).
+   Contrast on --bg: text 10.9:1, text-muted 4.7:1, accent 4.9:1, white on accent 5.3:1.
+   On --bg-secondary or the gradients, use text/80 rather than text-muted (muted drops to 4.2:1). */
+:root {
+  --bg: 249 245 243; /* #F9F5F3 warm off-white */
+  --bg-secondary: 241 233 231; /* #F1E9E7 */
+  --surface: 255 255 255; /* #FFFFFF cards */
+  --blush: 234 216 215; /* #EAD8D7 soft blush */
+  --rose: 201 155 157; /* #C99B9D muted rose */
+  --accent: 146 92 104; /* #925C68 dusty wine */
+  --accent-strong: 122 72 84; /* #7A4854 hover / pressed */
+  --text: 73 49 59; /* #49313B deep plum */
+  --text-muted: 120 107 112; /* #786B70 */
+  --border: 233 223 220; /* #E9DFDC */
+  --success: 130 146 124; /* #82927C muted sage: dots and fills */
+  --success-strong: 94 110 88; /* #5E6E58 sage dark enough for text */
+
+  --gradient-primary: linear-gradient(135deg, #f9f5f3 0%, #ead8d7 55%, #d8bfc6 100%);
+  --gradient-secondary: linear-gradient(135deg, #f1e9e7 0%, #e5d4d8 100%);
+
+  --shadow-sm: 0 1px 2px rgb(73 49 59 / 0.04), 0 2px 8px rgb(73 49 59 / 0.04);
+  --shadow-md: 0 2px 4px rgb(73 49 59 / 0.04), 0 14px 32px -10px rgb(73 49 59 / 0.14);
+
+  --radius-chip: 8px;
+  --radius-control: 10px;
+  --radius-card: 14px;
+
+  --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
 @layer base {
   html {
     scroll-behavior: smooth;
     -webkit-text-size-adjust: 100%;
   }
   body {
-    @apply bg-ivory font-sans text-ink antialiased;
+    @apply bg-paper font-sans text-ink antialiased;
     font-size: 1.0625rem;
     line-height: 1.7;
+  }
+  h1,
+  h2,
+  h3 {
+    @apply font-serif font-normal;
+    letter-spacing: -0.01em;
   }
   section[id] {
     scroll-margin-top: 4.5rem;
   }
   ::selection {
-    background: #C9A0A0;
-    color: #2E2A28;
+    background: rgb(var(--blush));
+    color: rgb(var(--text));
   }
   :focus-visible {
-    outline: 2px solid #6B1F2E;
-    outline-offset: 4px;
+    outline: 2px solid rgb(var(--accent));
+    outline-offset: 3px;
+    border-radius: var(--radius-chip);
   }
   @media (prefers-reduced-motion: reduce) {
     html {
@@ -38,13 +76,78 @@
   }
 }
 
+/* ─── Components ─────────────────────────────────────────────────────────── */
 @layer components {
   .page-width {
-    @apply mx-auto w-full max-w-[88rem] px-5 md:px-10;
+    @apply mx-auto w-full max-w-[80rem] px-5 md:px-10;
   }
-  /* Small uppercase label: used for the rail and metadata only */
-  .label {
-    @apply text-[0.75rem] font-medium uppercase tracking-[0.14em] text-taupe;
+
+  /* Labels: small, medium-weight sans, spaced capitals */
+  .eyebrow {
+    @apply font-sans text-[0.72rem] font-medium uppercase tracking-[0.14em] text-muted;
     line-height: 1.4;
+  }
+
+  /* Buttons */
+  .btn {
+    @apply inline-flex min-h-[2.875rem] items-center justify-center gap-2 rounded-control px-6 text-[0.9375rem] font-medium transition-all duration-300 ease-smooth active:translate-y-px;
+  }
+  .btn-primary {
+    @apply btn bg-accent text-white shadow-soft hover:bg-accent-deep hover:shadow-lift;
+  }
+  .btn-secondary {
+    @apply btn border border-line bg-paper-deep text-ink hover:border-rose/60 hover:bg-blush;
+  }
+  /* For the dark plum band */
+  .btn-light {
+    @apply btn bg-paper text-ink hover:bg-blush;
+  }
+  .btn-outline-light {
+    @apply btn border border-white/25 text-white hover:border-rose hover:text-rose;
+  }
+
+  /* Cards and panels */
+  .card {
+    @apply rounded-card border border-line bg-paper-card shadow-soft;
+  }
+  .card-interactive {
+    @apply card transition-all duration-500 ease-smooth hover:-translate-y-1 hover:border-rose/50 hover:shadow-lift;
+  }
+
+  /* Small link buttons on cards (Code, Live) */
+  .link-chip {
+    @apply inline-flex min-h-[2.25rem] items-center gap-1 rounded-chip border border-line bg-paper-card px-3 text-sm font-medium text-ink transition-colors duration-300 ease-smooth hover:border-accent hover:text-accent;
+  }
+  .link-chip-accent {
+    @apply border-accent bg-accent text-white hover:bg-accent-deep hover:text-white;
+  }
+
+  /* Tags and status */
+  .tag {
+    @apply inline-flex items-center rounded-chip border border-line bg-paper px-2.5 py-1 text-[0.75rem] font-medium text-muted;
+  }
+  .badge-success {
+    @apply inline-flex items-center gap-2 rounded-chip bg-sage/15 px-2.5 py-1 text-[0.75rem] font-medium text-sage-deep;
+  }
+
+  /* Segmented control (filters, tabs) */
+  .segmented {
+    @apply inline-flex flex-wrap gap-1 rounded-control border border-line bg-paper-deep p-1;
+  }
+  .segmented-item {
+    @apply min-h-[2.5rem] rounded-chip px-4 py-2 text-sm font-medium text-ink/80 transition-all duration-300 ease-smooth hover:text-ink;
+  }
+  .segmented-item[aria-pressed='true'] {
+    @apply bg-paper-card text-ink shadow-soft;
+  }
+
+  /* Form fields, ready for a contact form */
+  .field {
+    @apply w-full rounded-control border border-line bg-paper-card px-4 py-3 text-ink shadow-soft transition placeholder:text-muted/70 focus:border-accent focus:outline-none focus:ring-4 focus:ring-accent/10;
+  }
+
+  /* Loading placeholder */
+  .skeleton {
+    @apply animate-pulse rounded-control bg-paper-deep;
   }
 }
