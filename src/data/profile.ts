@@ -44,6 +44,7 @@ export const profile = {
   links: [
     { label: 'GitHub', href: 'https://github.com/bitanyadereje' },
     { label: 'LinkedIn', href: 'https://www.linkedin.com/in/bitanyadereje' },
+    { label: 'Telegram', href: 'https://t.me/Bithaniyaa' },
   ],
 }
 
